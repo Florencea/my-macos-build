@@ -17,6 +17,8 @@ All Antigravity customizations are packaged under `plugins/<plugin-name>/` and d
   - `skills/common-toolchain/SKILL.md` (+ `references/docs-matrix.md`): Core CLI binaries, L0-L3 recon, `cli/*.sh` helpers, `go doc` + two-stage `llms.txt` documentation lookup matrix, and Go/fnm/npm workflows.
 - **`plugins/macos-modern-tools/`**:
   - `plugin.json`, `rules/AGENTS.md` (Darwin execution guardrails), `skills/macos-toolchain/SKILL.md` (Bash 3.2, Fish, Zsh, APFS CoW, BSD recipes, `defaults`/`PlistBuddy`).
+- **`plugins/modern-go-stack/`**:
+  - `plugin.json`, `rules/go-backend.md` (`trigger: glob` for `**/*.go, **/go.mod, **/go.sum`), `skills/go-project-architecture/SKILL.md` (+ `resources/go-ci-workflow-template.yml`, `resources/lean-go-agents-template.md`).
 - **`plugins/modern-web-stack/`**:
   - `plugin.json`
   - `rules/`: Domain-split `trigger: glob` rules (`node-ts.md`, `web-ui.md`).
@@ -27,9 +29,9 @@ All Antigravity customizations are packaged under `plugins/<plugin-name>/` and d
 ## 2. Manifest, Rule & Skill Specifications
 
 - **Plugin Manifest (`plugins/<plugin-name>/plugin.json`)**:
-  - Must conform to `https://antigravity.google/schemas/v1/plugin.json` (`additionalProperties: false`).
+  - Include only top-level fields recognized by the Antigravity loader (`name`, `description`, `logo`, `suggestedPrompts`, `displayName`, `version`, `author`, `homepage`, `repository`, `disabled`); omit unknown top-level fields (`$schema`, `keywords`) that the loader discards silently.
   - Required fields: `name` (lowercase kebab-case matching folder name), `description`.
-  - Recommended fields: `"$schema"`, `displayName`, `version`, `author`, `repository`, `keywords`, `suggestedPrompts` (max 3 non-empty items).
+  - Recommended fields: `displayName`, `version`, `author`, `repository`, `suggestedPrompts` (max 3 non-empty items).
 - **Plugin Rules**:
   - `rules/AGENTS.md`: Plain Markdown **without YAML frontmatter** (always active when enabled). Keep strictly under **8 KB** (target <= 4 KB) to protect the aggregate rules budget.
   - `rules/<name>.md`: Named rule with YAML frontmatter (`trigger: glob`, comma-separated POSIX `globs` string, `description`).
@@ -42,6 +44,6 @@ All Antigravity customizations are packaged under `plugins/<plugin-name>/` and d
 ## 3. Authoring & Sync Invariants
 
 - **External SSOT Gateway Design**: Delegate fast-changing syntax to `<tool> --help`, `go doc`, `node_modules/**/*.d.ts`, or two-stage `curl -fsSL` (`llms.txt` -> `.md`).
-- **Zero Suppression & Explicit Boundaries**: Never recommend `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`, or `eslint-disable`; validate external boundaries explicitly (Zod `safeParse` in JS/TS; typed struct decoding in Go).
+- **Zero Suppression & Explicit Boundaries**: Never recommend `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`, `oxlint-disable`, or `eslint-disable`; validate external boundaries explicitly (Zod `safeParse` or explicit zero-dependency validators in JS/TS; typed struct decoding in Go).
 - **No Fragile Version Pinning**: Cite major generations or LTS tracks (`Go (Current)`, `Node.js (Active LTS)`, `TypeScript (Current)`, `fnm`, `npm`).
 - **Installer & Formatting Sync**: Whenever files are added, renamed, or deleted under `plugins/`, update the remote fallback fetch and cleanup lists in `scripts/install.sh` (`sync_plugin_dir` / `deploy_antigravity_plugins`). Validate JSON files via `jq empty` and enforce LF line endings.

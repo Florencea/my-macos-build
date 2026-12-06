@@ -19,7 +19,7 @@
 
 ## 3. CLI Tool Priorities & Token Discipline
 
-- **Native Tools & Bare `$PATH`**: Use native file tools (`read_file`, `edit_file`, `write_file`) for known files and bare `$PATH` binaries (`rg -M 200`, `fd`, `sg`, `jq`, `yq`, `shfmt`, `shellcheck`, `actionlint`, `curl`, `go`, `fnm`, `npm`) over `find`/`grep -r`/`sed`; absolute prefixes (`/usr/bin/...`, `/opt/homebrew/bin/...`) are prohibited.
+- **Native Tools & Bare `$PATH`**: Use native file tools (`read_file`, `edit_file`, `write_file`) for known files and bare `$PATH` binaries (`rg -M 200`, `fd`, `ast-grep`, `jq`, `yq`, `shfmt`, `shellcheck`, `actionlint`, `curl`, `go`, `fnm`, `npm`) over `find`/`grep -r`/`sed`; absolute prefixes (`/usr/bin/...`, `/opt/homebrew/bin/...`) are prohibited.
 - **Stdin Safety & Bounded Reads**: Always pass explicit paths/inputs. Skip build artifacts (`dist/`, `node_modules/`, lockfiles) and truncate noisy logs (`head -n 50`, `git diff --stat`).
 
 ---
@@ -27,7 +27,7 @@
 ## 4. Formatting, Zero Suppression & Boundaries
 
 - **Immediate Post-Edit Formatting**: Shell (`shfmt -i 2 -ci -w`), Fish (`fish_indent -w`), Go (`gofmt -w`), JS/TS/CSS/HTML/MD/JSON in Node projects (`npx prettier --write` or `npm run format`), standalone JSON (`jq .`).
-- **Zero Suppression & Validation**: Forbid `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`, and `eslint-disable`. Validate untrusted boundaries explicitly (Zod `safeParse` in JS/TS; typed struct decoding in Go). Enforce LF (`\n`), UTF-8 without BOM, POSIX `/` globs, and portable `package.json` scripts. Cite major/LTS tracks (`Go (Current)`, `Node.js (Active LTS)`, `TypeScript (Current)`) over fragile patch pins.
+- **Zero Suppression & Validation**: Forbid `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`, `oxlint-disable`, and `eslint-disable`. Validate untrusted boundaries explicitly (Zod `safeParse` or explicit zero-dependency validators in JS/TS; typed struct decoding in Go). Enforce LF (`\n`), UTF-8 without BOM, POSIX `/` globs, and portable `package.json` scripts. Cite major/LTS tracks (`Go (Current)`, `Node.js (Active LTS)`, `TypeScript (Current)`) over fragile patch pins.
 
 ---
 

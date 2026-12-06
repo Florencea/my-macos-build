@@ -15,6 +15,7 @@ For universal CLI binaries (`rg`, `fd`, `ast-grep`, `jq`, `yq`, `fnm`, `npm`), u
 - **macOS Bash 3.2 Safety**:
   - Avoid `readarray`/`mapfile` (use `while IFS= read -r line; do ...; done`), `declare -A`, `${var,,}`, and `|&`.
   - Check array length before expanding under `set -euo pipefail`: `if [[ ${#items[@]} -gt 0 ]]; then cmd "${items[@]}"; fi`.
+  - Avoid `SC2337` (`pipefail` race with `grep -q` early exit): pass command output via process substitution (`grep -q "pat" < <(cmd 2>/dev/null || true)`) or a variable here-string (`<<<"$out"`) instead of `cmd | grep -q`.
   - Verify syntax and format via `bash -n <file>`, `shellcheck <file>`, and `shfmt -i 2 -ci -w <file>`.
 - **Fish Shell**:
   - Prepend paths idempotently with `fish_add_path -g --prepend --move "$HOME/.local/bin"`.

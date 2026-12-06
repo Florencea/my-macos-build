@@ -1,7 +1,7 @@
 ---
 trigger: glob
-globs: "**/*.ts, **/*.mts, **/*.cts, **/*.js, **/*.mjs, **/*.cjs, **/package.json, **/tsconfig*.json, **/vite.config.*, **/.npmrc"
-description: Supply-chain .npmrc and cooldown governance, direct transparent JS/TS toolchain, pure ESM, and zero-suppression invariants.
+globs: "**/*.ts, **/*.mts, **/*.cts, **/*.js, **/*.mjs, **/*.cjs, **/package.json, **/tsconfig*.json, **/vite.config.*, **/.npmrc, **/.oxlintrc.json, **/oxlint.config.*"
+description: Supply-chain .npmrc and cooldown governance, staged Oxlint/Prettier to Vite+ convergence toolchain, pure ESM, and zero-suppression invariants.
 ---
 
 # Node.js, TypeScript & npm Guardrails
@@ -15,10 +15,10 @@ description: Supply-chain .npmrc and cooldown governance, direct transparent JS/
 
 ---
 
-## 2. Direct Transparent Toolchain (Zero Black Boxes)
+## 2. Staged Transparent Toolchain & Convergence Readiness
 
-- **Direct Proven Tools**: Use `npm` (`npm ci`, `npm run`, `npm pkg get/set/delete/fix`), standard TypeScript (`tsc -b --pretty false`), Vite, Vitest, ESLint (`strictTypeChecked`, `stylisticTypeChecked`, `noInlineConfig: true`, `--max-warnings 0`), and Prettier directly.
-- **Forbid Experimental Wrappers & Previews**: Do not introduce meta-wrapper CLIs (`vite-plus`), experimental preview compilers (`tsgo`), or hidden AST rewrites. Prefer native `eslint.config.js` (`// @ts-check`) over TypeScript config loaders (`jiti`) when simple.
+- **Phase 1 (Current, while `oxfmt < 1.0`)**: Use `npm` (`npm ci`, `npm run`, `npm pkg get/set/delete/fix`), standard TypeScript (`tsc -b --pretty false`), Vite, Vitest or `node:test`, **Oxlint** (`.oxlintrc.json` for JS; `oxlint.config.ts` with `oxlint-tsgolint` `--type-aware` for TS; enforce `--deny-warnings`, `reportUnusedDisableDirectives: "error"`, `respectEslintDisableDirectives: false`), and **Prettier**. Keep configurations aligned with native Oxc categories without ESLint-only plugin lock-in so future convergence stays low-friction. When maintaining legacy ESLint repositories, follow their existing ESLint setup unless migration is explicitly requested.
+- **Phase 2 (Convergence Gate: `oxfmt >= 1.0.0` stable + 7-14 day cooldown)**: Once `oxfmt` reaches `1.0` stability and passes the cooldown window, frontend projects may converge onto **`vite-plus` (`vp`)** (`vp check`, `vp fmt`, `vp lint`, `vp test`, `vp build`) while keeping standard `package.json` scripts as the human-agent contract and keeping strict `.npmrc` governance intact. Do not adopt `0.x` formatters/compilers in production toolchains before `1.0` stability, and do not introduce hidden AST rewrites.
 - **Shared Human-Agent Scripts**: Maintain one standard set of `npm run` scripts (`typecheck`, `lint`, `format:check`, `build`, `test`, `verify`) shared by humans and agents. Forbid duplicate `agent:*` script tracks; append `-- --reporter=tap-flat --no-color` ad hoc when compact test output is needed.
 
 ---
@@ -26,5 +26,5 @@ description: Supply-chain .npmrc and cooldown governance, direct transparent JS/
 ## 3. Pure ESM, Native APIs & Boundary Safety
 
 - **Pure ESM & Built-Ins**: Require `"type": "module"`, forbid CommonJS (`require`, `module.exports`, `__dirname`), prefix built-ins with `node:`, and use `import.meta.dirname`. Prefer Node.js built-ins (`fetch`, `node:util`, `node:sqlite`, `node:test`, `crypto.randomUUID()`, `structuredClone()`) over utility packages.
-- **Zero Suppression & Zod Boundaries**: Prohibit `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`, `eslint-disable`, and double casts (`as unknown as T`). Validate untrusted external data (`JSON.parse`, API responses, configs, `process.env`) via Zod `safeParse` and `z.infer<typeof Schema>`. Invoke subprocesses via `execFileSync`/`spawnSync` with argument arrays (`{ shell: false }`).
-- **Evidence Gate**: Verify upstream APIs via `node_modules/<pkg>/**/*.d.ts`, `npx eslint --print-config <file>`, or two-stage `llms.txt` lookups listed in `common-toolchain/references/docs-matrix.md`.
+- **Zero Suppression & Explicit Boundaries**: Prohibit `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`, `oxlint-disable`, `eslint-disable`, and double casts (`as unknown as T`). Validate untrusted external data (`JSON.parse`, API responses, configs, `process.env`) via Zod `safeParse` (`z.infer<typeof Schema>`) or explicit zero-dependency contract validators (`safeParse*`) in zero-dependency projects. Invoke subprocesses via `execFileSync`/`spawnSync` with argument arrays (`{ shell: false }`).
+- **Evidence Gate**: Verify upstream APIs via `node_modules/<pkg>/**/*.d.ts`, `npx oxlint --help`, or two-stage `llms.txt` lookups listed in `common-toolchain/references/docs-matrix.md`.

@@ -152,7 +152,7 @@ configure_macos_defaults() {
 }
 
 disable_spotlight_and_siri() {
-  if ! mdutil -s / 2>/dev/null | grep -q "Indexing disabled"; then
+  if ! grep -q "Indexing disabled" < <(mdutil -s / 2>/dev/null || true); then
     sudo mdutil -a -i off >/dev/null 2>&1 || true
     sudo mdutil -a -E >/dev/null 2>&1 || true
   fi
@@ -172,10 +172,10 @@ disable_spotlight_and_siri() {
   defaults write com.apple.assistant.backedup "Logging Enabled" -bool false
   sudo defaults write /Library/Preferences/com.apple.SubmitDiagInfo AutoSubmit -bool false
 
-  if ! defaults read com.apple.suggestions SiriCanLearnFromAppBlacklist 2>/dev/null | grep -q 'com.apple.Terminal'; then
+  if ! grep -q 'com.apple.Terminal' < <(defaults read com.apple.suggestions SiriCanLearnFromAppBlacklist 2>/dev/null || true); then
     defaults write com.apple.suggestions SiriCanLearnFromAppBlacklist -array-add "com.apple.Terminal"
   fi
-  if ! defaults read com.apple.suggestions AppCanShowSiriSuggestionsBlacklist 2>/dev/null | grep -q 'com.apple.Terminal'; then
+  if ! grep -q 'com.apple.Terminal' < <(defaults read com.apple.suggestions AppCanShowSiriSuggestionsBlacklist 2>/dev/null || true); then
     defaults write com.apple.suggestions AppCanShowSiriSuggestionsBlacklist -array-add "com.apple.Terminal"
   fi
 }
@@ -313,6 +313,8 @@ sync_plugin_dir() {
         fetch_file "$repo_dir" "plugins/$plugin_name/rules/$rule_file" "$dest_dir/rules/$rule_file"
       done
       rm -f "$dest_dir/rules/AGENTS.md" "$dest_dir/rules/modern-web-stack.md" "$dest_dir/rules/ci-workflows.md" "$dest_dir/rules/react-ui.md"
+    elif [[ "$plugin_name" == "modern-go-stack" ]]; then
+      fetch_file "$repo_dir" "plugins/$plugin_name/rules/go-backend.md" "$dest_dir/rules/go-backend.md"
     elif [[ "$plugin_name" == "common-modern-tools" ]]; then
       fetch_file "$repo_dir" "plugins/$plugin_name/rules/AGENTS.md" "$dest_dir/rules/AGENTS.md"
       fetch_file "$repo_dir" "plugins/$plugin_name/rules/ci-workflows.md" "$dest_dir/rules/ci-workflows.md"
@@ -327,12 +329,16 @@ deploy_antigravity_plugins() {
 
   sync_plugin_dir "$repo_dir" "common-modern-tools"
   sync_plugin_dir "$repo_dir" "macos-modern-tools"
+  sync_plugin_dir "$repo_dir" "modern-go-stack"
   sync_plugin_dir "$repo_dir" "modern-web-stack"
 
   if [[ ! -d "$repo_dir/plugins" ]]; then
     fetch_file "$repo_dir" "plugins/common-modern-tools/skills/common-toolchain/SKILL.md" "$HOME/.gemini/config/plugins/common-modern-tools/skills/common-toolchain/SKILL.md"
     fetch_file "$repo_dir" "plugins/common-modern-tools/skills/common-toolchain/references/docs-matrix.md" "$HOME/.gemini/config/plugins/common-modern-tools/skills/common-toolchain/references/docs-matrix.md"
     fetch_file "$repo_dir" "plugins/macos-modern-tools/skills/macos-toolchain/SKILL.md" "$HOME/.gemini/config/plugins/macos-modern-tools/skills/macos-toolchain/SKILL.md"
+    fetch_file "$repo_dir" "plugins/modern-go-stack/skills/go-project-architecture/SKILL.md" "$HOME/.gemini/config/plugins/modern-go-stack/skills/go-project-architecture/SKILL.md"
+    fetch_file "$repo_dir" "plugins/modern-go-stack/skills/go-project-architecture/resources/go-ci-workflow-template.yml" "$HOME/.gemini/config/plugins/modern-go-stack/skills/go-project-architecture/resources/go-ci-workflow-template.yml"
+    fetch_file "$repo_dir" "plugins/modern-go-stack/skills/go-project-architecture/resources/lean-go-agents-template.md" "$HOME/.gemini/config/plugins/modern-go-stack/skills/go-project-architecture/resources/lean-go-agents-template.md"
 
     local -a web_skills=(modern-web-guidance node-project-architecture)
     local skill
@@ -559,7 +565,9 @@ configure_apps() {
 setup_node_fnm() {
   if command -v fnm >/dev/null 2>&1; then
     eval "$(fnm env --shell bash)"
-    if ! fnm list 2>/dev/null | grep -q 'lts-latest'; then
+    local fnm_installed
+    fnm_installed="$(fnm list 2>/dev/null || true)"
+    if ! grep -Eq 'v[0-9]+\.[0-9]+\.[0-9]+.*default' <<<"$fnm_installed"; then
       fnm install --lts
       fnm default lts-latest
     fi

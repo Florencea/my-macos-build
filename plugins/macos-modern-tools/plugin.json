@@ -1,15 +1,13 @@
 {
-  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "macos-modern-tools",
   "displayName": "macOS Modern Tools",
   "description": "macOS Darwin platform execution rules, Bash 3.2 portability, Fish and Zsh guardrails, APFS Copy-on-Write cloning, BSD compatibility recipes, and Apple system defaults.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "Florencea",
     "url": "https://github.com/Florencea"
   },
   "repository": "https://github.com/Florencea/my-macos-build",
-  "keywords": ["macos", "darwin", "bash", "fish", "zsh", "apfs", "bsd"],
   "suggestedPrompts": [
     "Inspect listening TCP ports and Darwin hardware telemetry without Linux /proc tools",
     "Verify macOS Bash 3.2 compatibility and format shell scripts with shfmt",

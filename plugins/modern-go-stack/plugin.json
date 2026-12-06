@@ -1,0 +1,16 @@
+{
+  "name": "modern-go-stack",
+  "displayName": "Modern Go Stack",
+  "description": "Stdlib-first Go backend guardrails: CGO_ENABLED=0 single static binaries, Go 1.22+ net/http routing and CrossOriginProtection, pure-Go SQLite persistence, server-rendered HTML/PRG patterns, and Go CI templates.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Florencea",
+    "url": "https://github.com/Florencea"
+  },
+  "repository": "https://github.com/Florencea/my-macos-build",
+  "suggestedPrompts": [
+    "Audit this Go service for CGO_ENABLED=0 static build, net/http security boundaries, and race-safe testing",
+    "Scaffold a lean Go backend workspace with embedded web assets, SQLite WAL, and GitHub Actions CI",
+    "Review Go error handling, boundary struct decoding, and govulncheck verification gates"
+  ]
+}

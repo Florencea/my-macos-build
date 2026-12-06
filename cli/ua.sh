@@ -33,12 +33,20 @@ printf "\nnode: %s, npm: %s, go: %s\n\n" "${CURRENT_VERSION:-none}" "$NPM_VERSIO
 
 PROJECTS_DIR="$(cd "$(dirname "$(realpath "$0")")/../.." && pwd)"
 if cd "$PROJECTS_DIR"; then
+  shopt -s nullglob
   for dir in */; do
     [[ -d "$dir" ]] || continue
     name="${dir%/}"
     if [[ -d "$dir/.git" ]]; then
-      (git -C "$dir" pull --all --quiet && printf "Sync %s ok\n" "$name") &
+      (
+        if git -C "$dir" pull --all --quiet; then
+          printf "Sync %s ok\n" "$name"
+        else
+          printf "Sync %s failed\n" "$name" >&2
+        fi
+      ) &
     fi
   done
+  shopt -u nullglob
   wait
 fi

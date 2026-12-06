@@ -21,10 +21,14 @@ if [[ ${#MKV_FILES[@]} -ne 1 ]]; then
   echo "Error: Expected exactly 1 .mkv file (found ${#MKV_FILES[@]})" >&2
   exit 1
 fi
+if [[ ${#ASS_FILES[@]} -eq 0 ]]; then
+  echo "Error: Expected at least 1 .ass file (found 0)" >&2
+  exit 1
+fi
 
 SELECTED_ASS="${ASS_FILES[0]}"
 for ass in "${ASS_FILES[@]}"; do
-  if printf '%s' "$(basename "$ass")" | grep -iqE '(cht|tc|zh-tw)'; then
+  if grep -iqE '(cht|tc|zh-tw)' <<<"$(basename "$ass")"; then
     SELECTED_ASS="$ass"
     break
   fi

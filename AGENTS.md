@@ -6,7 +6,7 @@ Repository-specific layout, verification checks, and delivery constraints for `m
 
 - `cli/*.sh`: Single-file macOS Bash 3.2 CLI scripts (`clall`, `ebk`, `mkclp`, `mkgif`, `mmb`, `rea`, `ua`), symlinked to `~/.local/bin/<cmd>`.
 - `configs/`: Fish primary shell configs (`fish/`), minimal `zsh/` and `bash/` fallback profiles, global Git hooks (`git/hooks/pre-commit.sh`), and browser extension backups.
-- `plugins/`: Antigravity plugin bundles (`common-modern-tools`, `macos-modern-tools`, `modern-web-stack`), deployed to `~/.gemini/config/plugins/`.
+- `plugins/`: Antigravity plugin bundles (`common-modern-tools`, `macos-modern-tools`, `modern-go-stack`, `modern-web-stack`), deployed to `~/.gemini/config/plugins/`.
 - `scripts/install.sh`: Idempotent macOS Bash 3.2 installer for Homebrew casks/core formulas (including `go` and `shellcheck`), Fish default shell, fnm + Node.js Active LTS + strict `.npmrc`, dotfiles, CLI symlinks, and Antigravity plugins.
 - `.agents/rules/`: Glob-triggered domain rules.
 

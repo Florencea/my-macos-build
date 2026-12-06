@@ -51,7 +51,6 @@ backup_file() {
   fi
 }
 
-backup_file "my-ublock-backup*.txt" "ubo-config.txt" false
 backup_file "my-ubol-settings*.json" "ubol-config.json" true
 backup_file "immersive-translate-config*.json" "immersive-translate-config.json" true
 backup_file "tampermonkey-backup*.*" "tampermonkey.json" true

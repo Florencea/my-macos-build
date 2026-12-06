@@ -17,7 +17,7 @@ description: Rules for Fish primary shell, minimal Bash/Zsh profiles, and macOS 
   - Keep `bash_profile`, `bashrc`, `zshenv`, `zprofile`, `zshrc` lean without third-party Zsh plugins or completion frameworks so non-interactive `/bin/zsh` and `/bin/bash` subshells locate Homebrew, `~/.local/bin`, `~/go/bin` (when present), and `fnm`.
 - **macOS Installer (`scripts/install.sh`)**:
   - Written in macOS Bash 3.2 (`#!/usr/bin/env bash`, `set -euo pipefail`).
-  - Bootstraps Homebrew, installs 11 Casks and 15 core CLI formulas (including `go` and `shellcheck`), sets `fish` as default `UserShell`, deploys dotfiles, links `cli/*.sh` to `~/.local/bin/<cmd>`, provisions Node.js Active LTS via `fnm` with strict `.npmrc` policies, and deploys `common-modern-tools`, `macos-modern-tools`, and `modern-web-stack` plugins to `~/.gemini/config/plugins/`.
+  - Bootstraps Homebrew, installs 12 Casks and 15 core CLI formulas (including `go` and `shellcheck`), sets `fish` as default `UserShell`, deploys dotfiles, links `cli/*.sh` to `~/.local/bin/<cmd>`, provisions Node.js Active LTS via `fnm` with strict `.npmrc` policies, and deploys `common-modern-tools`, `macos-modern-tools`, `modern-go-stack`, and `modern-web-stack` plugins to `~/.gemini/config/plugins/`.
 
 ---
 
