@@ -8,7 +8,6 @@ Verify local ground truth first (`<tool> --help`, `go doc`, `node_modules/<pkg>/
 - **Node.js**: `node --help` / `npm help <cmd>` | `curl -fsSL https://nodejs.org/llms.txt | head -n 120` -> `https://nodejs.org/docs/latest/api/<module>.md`
 - **TypeScript**: `npx tsc --help` / `node_modules/typescript/lib/*.d.ts` | `https://www.typescriptlang.org/docs/handbook/<topic>.html`
 - **Oxlint / Oxfmt (Oxc)**: `npx oxlint --help` | `curl -fsSL https://oxc.rs/llms.txt | head -n 120` -> `/docs/guide/usage/linter/...` or `/docs/guide/usage/formatter/...`
-- **Vite+ (`vp`)**: `vp --help` | `curl -fsSL https://viteplus.dev/llms.txt | head -n 120` -> `/guide/...`
 - **Prettier**: `npx prettier --help` | `curl -fsSL https://prettier.io/llms.txt | head -n 120` -> `https://prettier.io/docs/options`
 - **Vite**: `npx vite --help` / `node_modules/vite/**/*.d.ts` | `curl -fsSL https://vite.dev/llms.txt | head -n 120` -> targeted `.md`
 - **Vitest**: `npx vitest --help` / `node_modules/vitest/**/*.d.ts` | `curl -fsSL https://vitest.dev/llms.txt | head -n 120` -> targeted `.md`

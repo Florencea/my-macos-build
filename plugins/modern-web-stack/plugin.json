@@ -1,7 +1,7 @@
 {
   "name": "modern-web-stack",
   "displayName": "Modern Web Stack",
-  "description": "Lean JS/TS and Web UI guardrails: strict .npmrc and cooldown governance, Oxlint + Prettier Phase 1 toolchain with Phase 2 Vite+ convergence readiness, direct Playwright E2E, Google Chrome Modern Web Guidance, and human-agent shared workspace conventions.",
+  "description": "Lean JS/TS and Web UI guardrails: fnm + Node LTS + bundled npm with strict .npmrc and cooldown governance, modular Oxlint + Prettier (transitioning to standalone Oxfmt post-1.0), direct Playwright E2E, Google Chrome Modern Web Guidance, and human-agent shared workspace conventions.",
   "version": "2.1.0",
   "author": {
     "name": "Florencea",
