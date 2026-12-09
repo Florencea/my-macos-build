@@ -52,10 +52,10 @@ pbs.twimg.com -> CNAME pbs.twimg.com.cdn.cloudflare.net (Fast, at Taiwan)
 ## Generate SSH Key
 
 ```sh
-ssh-keygen -t ed25519
-cat "$HOME/.ssh/id_ed25519.pub" | pbcopy
+ssh-keygen -t rsa -b 4096
+cat "$HOME/.ssh/id_rsa.pub" | pbcopy
 # One liner
-ssh-keygen -q -t ed25519 -N '' -f "$HOME/.ssh/id_ed25519" && pbcopy < "$HOME/.ssh/id_ed25519.pub"
+ssh-keygen -q -t rsa -b 4096 -N '' -f "$HOME/.ssh/id_rsa" && cat "$HOME/.ssh/id_rsa.pub" | pbcopy
 ```
 
 ## Use Touch ID for sudo Commands
