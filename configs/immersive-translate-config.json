@@ -5,6 +5,8 @@
   "customAiAssistants": [],
   "enableInputTranslation": false,
   "enableInputTranslationWithoutTriggerKey": false,
+  "enableMangaAutoAdaptCheck": false,
+  "enableSubtitleAutoAdaptCheck": false,
   "generalRule": {
     "aiWriting.add": {
       "enable": false
@@ -41,7 +43,7 @@
   "isEnableNotification": false,
   "isShowContextMenu": false,
   "loadingTheme": "none",
-  "localUpdatedAt": "2026-10-28T15:02:08.679Z",
+  "localUpdatedAt": "2026-12-18T15:29:13.193Z",
   "modifiedBySystem": true,
   "monkeyH5FloatBall": {
     "afterInstalledAt": "",
@@ -93,6 +95,12 @@
     "isPc": true,
     "upgradeShowLimit": 50,
     "upgradeVisible": true
+  },
+  "pcFloatBall.add": {
+    "actionButtons": {
+      "settings": false,
+      "feedback": false
+    }
   },
   "popupMode": "simple",
   "sameLangCheck": false,
@@ -208,13 +216,13 @@
       "blog.cloudflare.com"
     ]
   },
-  "updatedAt": "2026-10-28T15:02:08.679Z",
+  "updatedAt": "2026-12-18T15:29:13.193Z",
   "userTranslationServices": {
     "translationService": "google-free"
   },
   "terms": {
     "version": 1,
-    "exportedAt": "2026-10-28T15:02:22.697Z",
+    "exportedAt": "2026-12-18T15:29:56.079Z",
     "data": [
       {
         "id": "default",
