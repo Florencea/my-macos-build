@@ -491,6 +491,35 @@ install_casks() {
   fi
 }
 
+uninstall_casks() {
+  local installed
+  installed="$(brew list --cask -1 2>/dev/null || true)"
+  local -a to_uninstall=()
+  local -a font_casks=()
+  local cask
+  for cask in "$@"; do
+    if grep -Fxq "$cask" <<<"$installed"; then
+      to_uninstall+=("$cask")
+      if [[ "$cask" == font-* ]]; then
+        font_casks+=("$cask")
+      fi
+    fi
+  done
+  if [[ ${#to_uninstall[@]} -gt 0 ]]; then
+    brew uninstall --cask "${to_uninstall[@]}" || true
+    if [[ ${#font_casks[@]} -gt 0 ]]; then
+      local after_installed
+      after_installed="$(brew list --cask -1 2>/dev/null || true)"
+      for cask in "${font_casks[@]}"; do
+        if ! grep -Fxq "$cask" <<<"$after_installed"; then
+          refresh_font_cache
+          break
+        fi
+      done
+    fi
+  fi
+}
+
 install_formulas() {
   local brew_opt="${HOMEBREW_PREFIX:-/opt/homebrew}/opt"
   local installed
@@ -508,10 +537,13 @@ install_formulas() {
 }
 
 install_packages() {
+  uninstall_casks \
+    font-jetbrains-mono \
+    font-inter
+
   install_casks \
     1password-cli \
-    font-jetbrains-mono \
-    font-inter \
+    font-sf-mono \
     istat-menus@6 \
     logi-options+ \
     1password \
