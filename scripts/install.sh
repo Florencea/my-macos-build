@@ -548,7 +548,6 @@ install_packages() {
     logi-options+ \
     1password \
     microsoft-edge \
-    google-chrome \
     keka \
     iina \
     visual-studio-code \
