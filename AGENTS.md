@@ -8,6 +8,7 @@ Repository-specific layout, verification checks, and delivery constraints for `m
 - `configs/`: Fish primary shell configs (`fish/`), minimal `zsh/` and `bash/` fallback profiles, global Git hooks (`git/hooks/pre-commit.sh`), and browser extension backups.
 - `plugins/`: Antigravity plugin bundles (`common-modern-tools`, `macos-modern-tools`, `modern-go-stack`, `modern-web-stack`), deployed to `~/.gemini/config/plugins/`.
 - `scripts/install.sh`: Idempotent macOS Bash 3.2 installer for Homebrew casks/core formulas (including `go` and `shellcheck`), Fish default shell, fnm + Node.js Active LTS + strict `.npmrc`, dotfiles, CLI symlinks, and Antigravity plugins.
+- `scripts/bump-edge-ua.sh`: Repo-local macOS Bash 3.2 script (not symlinked to `~/.local/bin/`) to increment the Android Edge User Agent version in `README.md`, commit, and push.
 - `.agents/rules/`: Glob-triggered domain rules.
 
 ---
@@ -16,9 +17,9 @@ Repository-specific layout, verification checks, and delivery constraints for `m
 
 - **No AI Commits**: `~/.config/git/hooks/pre-commit` rejects commits when `ANTIGRAVITY_AGENT=1`. Never run `git commit` or `git push`. After verification and formatting, run `git add <files>` and output the exact `git commit -m "type(scope): summary"` command for manual execution.
 - **Verification & Formatting Shortcuts**:
-  - Bash 3.2 syntax: `bash -n scripts/install.sh cli/*.sh configs/bash/bash_profile configs/bash/bashrc configs/git/hooks/pre-commit.sh`
+  - Bash 3.2 syntax: `bash -n scripts/*.sh cli/*.sh configs/bash/bash_profile configs/bash/bashrc configs/git/hooks/pre-commit.sh`
   - Zsh syntax: `zsh -n configs/zsh/zshenv configs/zsh/zprofile configs/zsh/zshrc`
-  - Static check: `shellcheck scripts/install.sh cli/*.sh configs/git/hooks/pre-commit.sh`
+  - Static check: `shellcheck scripts/*.sh cli/*.sh configs/git/hooks/pre-commit.sh`
   - Shell format: `shfmt -i 2 -ci -w <files>` (verify with `shfmt -i 2 -ci -d <files>`)
   - Fish syntax & format: `fish -n configs/fish/**/*.fish` and `fish_indent -w configs/fish/**/*.fish`
   - JSON validation: `jq empty <file.json>`
