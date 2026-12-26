@@ -1,6 +1,9 @@
 {
   "version": "2026.1223.54",
   "showBlockedCount": false,
+  "rulesets": [
+    "+annoyances-social"
+  ],
   "filteringModes": {
     "none": [],
     "basic": [],
@@ -10,6 +13,12 @@
     ]
   },
   "customFilters": [
+    [
+      "hn.algolia.com",
+      [
+        ".PoweredBy"
+      ]
+    ],
     [
       "macrumors.com",
       [
@@ -25,33 +34,27 @@
       ]
     ],
     [
-      "www.newsmarket.com.tw",
-      [
-        "#mob-bot-share",
-        ".kadence-conversion-wrap"
-      ]
-    ],
-    [
       "share.dmhy.org",
       [
-        ".announce",
-        "a.download-pp",
-        "div.clear:has(a[href=\"/topics/add\"])",
-        ".resource-info > ul > li:nth-child(4)",
-        ".resource-info > ul > li:nth-child(5)",
-        ".resource-info > ul > li:nth-child(8)",
-        ".user-sidebar > .box:last-child",
+        "#recent-commnet",
         "#tabs-1 > p:nth-child(1)",
         "#tabs-1 > p:nth-child(7)",
         "#tabs-1 > p:nth-child(8)",
         "#tabs-1 > p:nth-child(9)",
-        "#recent-commnet"
+        ".announce",
+        ".resource-info > ul > li:nth-child(4)",
+        ".resource-info > ul > li:nth-child(5)",
+        ".resource-info > ul > li:nth-child(8)",
+        ".user-sidebar > .box:last-child",
+        "a.download-pp",
+        "div.clear:has(a[href=\"/topics/add\"])"
       ]
     ],
     [
-      "hn.algolia.com",
+      "www.newsmarket.com.tw",
       [
-        ".PoweredBy"
+        "#mob-bot-share",
+        ".kadence-conversion-wrap"
       ]
     ]
   ],
