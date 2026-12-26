@@ -71,6 +71,35 @@ for manifest in plugins/*/plugin.json; do
       exit 1
     fi
   fi
+
+  shopt -s nullglob
+  for glob_rule in "$plugin_dir"/rules/*.md; do
+    [[ "$(basename "$glob_rule")" == "AGENTS.md" ]] && continue
+    awk '
+      NR == 1 {
+        if ($0 != "---") exit 1
+        in_fm = 1
+        next
+      }
+      in_fm && $0 == "---" {
+        in_fm = 0
+        closed = 1
+        exit 0
+      }
+      in_fm {
+        if ($0 ~ /^trigger:[[:space:]]*glob[[:space:]]*$/) has_trigger = 1
+        if ($0 ~ /^globs:[[:space:]]*.+/) has_globs = 1
+        if ($0 ~ /^description:[[:space:]]*.+/) has_desc = 1
+      }
+      END {
+        if (!closed || !has_trigger || !has_globs || !has_desc) exit 1
+      }
+    ' "$glob_rule" || {
+      printf "Error: invalid glob rule frontmatter: %s\n" "$glob_rule" >&2
+      exit 1
+    }
+  done
+  shopt -u nullglob
 done
 
 for skill_md in plugins/*/skills/*/SKILL.md; do
@@ -125,7 +154,12 @@ for comp in configs/fish/completions/*.fish; do
   fi
 done
 
-# 5. CI workflow templates
+# 5. npmrc baseline and CI workflow templates
+if [[ ! -s configs/npm/npmrc ]]; then
+  printf "Error: missing or empty configs/npm/npmrc\n" >&2
+  exit 1
+fi
+
 CI_TEMPLATES=()
 while IFS= read -r f; do
   [[ -n "$f" ]] && CI_TEMPLATES+=("$f")
@@ -146,6 +180,18 @@ if [[ "$CHECK_SYNC" == true ]]; then
       exit 1
     fi
   done
+
+  shopt -s nullglob
+  for deployed_manifest in "$HOME/.gemini/config/plugins"/*/plugin.json; do
+    dest_dir="$(dirname "$deployed_manifest")"
+    plugin_name="$(basename "$dest_dir")"
+    [[ -f "plugins/$plugin_name/plugin.json" ]] && continue
+    if [[ "$(jq -r '.repository // ""' "$deployed_manifest" 2>/dev/null || true)" == "https://github.com/Florencea/my-macos-build" ]]; then
+      printf "Error: stale managed plugin deployed: %s\n" "$dest_dir" >&2
+      exit 1
+    fi
+  done
+  shopt -u nullglob
 
   for hook in configs/git/hooks/*.sh; do
     base="$(basename "$hook" .sh)"

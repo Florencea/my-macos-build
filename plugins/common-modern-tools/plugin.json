@@ -1,16 +1,16 @@
 {
   "name": "common-modern-tools",
   "displayName": "Common Modern Tools",
-  "description": "Core technology selection principles, human-agent interaction guardrails, modern CLI toolchain (rg, fd, ast-grep, jq, yq, shfmt, shellcheck, actionlint, go, fnm, npm), cross-language GitHub Actions CI rules, and two-stage documentation lookup.",
-  "version": "2.1.0",
+  "description": "Core engineering guardrails, macOS Darwin CLI/shell rules, GitHub Actions CI invariants, Node.js/TS/ESM and Web Baseline guidance, and local-first documentation lookup.",
+  "version": "3.0.0",
   "author": {
     "name": "Florencea",
     "url": "https://github.com/Florencea"
   },
   "repository": "https://github.com/Florencea/my-macos-build",
   "suggestedPrompts": [
-    "Evaluate technology choices against stability, UX-first, minimal-tooling, and no-black-box principles",
-    "Audit this repository codebase using rg, fd, and ast-grep",
-    "Validate GitHub Actions workflows with actionlint and format shell scripts with shfmt"
+    "Audit this repository with rg, fd, and ast-grep under stability and minimal-tooling principles",
+    "Verify macOS Bash 3.2, Fish, Zsh, or GitHub Actions workflows with shfmt, shellcheck, and actionlint",
+    "Query modern-web-guidance for Baseline HTML/CSS/Web APIs before implementing client UI"
   ]
 }

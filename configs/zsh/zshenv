@@ -18,7 +18,4 @@ path=("$HOME/.local/bin" $path)
 if [[ -z "${FNM_MULTISHELL_PATH:-}" && -d "$HOME/.local/share/fnm/aliases/default/bin" ]]; then
   path=("$HOME/.local/share/fnm/aliases/default/bin" $path)
 fi
-if [[ -d "$HOME/go/bin" ]]; then
-  path+=("$HOME/go/bin")
-fi
 export PATH

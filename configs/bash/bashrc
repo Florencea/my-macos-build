@@ -12,9 +12,6 @@ fi
 if [[ -d "$HOME/.local/bin" && ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
   PATH="$HOME/.local/bin:$PATH"
 fi
-if [[ -d "$HOME/go/bin" && ":$PATH:" != *":$HOME/go/bin:"* ]]; then
-  PATH="$PATH:$HOME/go/bin"
-fi
 export PATH
 
 # fnm (Fast Node Manager)

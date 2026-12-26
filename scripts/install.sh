@@ -257,7 +257,8 @@ deploy_dotfiles() {
 
 deploy_antigravity_plugins() {
   local repo_dir="$1"
-  local manifest src_dir plugin_name dest_dir staging_dir
+  local manifest src_dir plugin_name dest_dir staging_dir deployed_manifest
+  local repo_url="https://github.com/Florencea/my-macos-build"
 
   mkdir -p "$HOME/.gemini/config/plugins"
   shopt -s nullglob
@@ -277,6 +278,20 @@ deploy_antigravity_plugins() {
     find "$staging_dir" -name '.DS_Store' -delete 2>/dev/null || true
     rm -rf "${dest_dir:?}"
     mv "$staging_dir" "$dest_dir"
+  done
+
+  # Prune stale plugins previously deployed by this repository
+  for deployed_manifest in "$HOME/.gemini/config/plugins"/*/plugin.json; do
+    dest_dir="$(dirname "$deployed_manifest")"
+    plugin_name="$(basename "$dest_dir")"
+    [[ -f "$repo_dir/plugins/$plugin_name/plugin.json" ]] && continue
+    if command -v jq >/dev/null 2>&1; then
+      if [[ "$(jq -r '.repository // ""' "$deployed_manifest" 2>/dev/null || true)" == "$repo_url" ]]; then
+        rm -rf "${dest_dir:?}"
+      fi
+    elif grep -Fq "\"repository\": \"$repo_url\"" "$deployed_manifest" 2>/dev/null; then
+      rm -rf "${dest_dir:?}"
+    fi
   done
   shopt -u nullglob
 }
@@ -402,7 +417,6 @@ install_packages() {
     fish \
     fnm \
     gifski \
-    go \
     jq \
     mtr \
     ripgrep \
@@ -436,7 +450,7 @@ configure_apps() {
 
 setup_node_fnm() {
   local repo_dir="$1"
-  local npmrc_template="$repo_dir/plugins/modern-web-stack/skills/node-project-architecture/resources/npmrc-template"
+  local npmrc_template="$repo_dir/configs/npm/npmrc"
 
   if ! command -v fnm >/dev/null 2>&1; then
     return 0
