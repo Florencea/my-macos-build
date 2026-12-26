@@ -39,10 +39,11 @@ Prioritize native file tools (`read_file` with bounded line ranges, `edit_file`,
 
 ## 3. Custom Local CLI Helpers (`cli/*.sh`)
 
-All 7 helpers are linked to `~/.local/bin/<cmd>` without `.sh` (inspect top header comments in `cli/<cmd>.sh` for usage):
+All 8 helpers are linked to `~/.local/bin/<cmd>` without `.sh` (inspect top header comments in `cli/<cmd>.sh` for usage):
 
 - `clall`: Clone all GitHub repositories owned by the authenticated user.
 - `ebk`: Backup and sync browser extension configuration files from `~/Downloads`.
+- `mdig`: Concurrent DNS and DoH A/AAAA lookup across preset resolvers with answer-set grouping.
 - `mkclp`: Clip local video (`mp4` stream copy) or YouTube URLs (Apple Silicon `hevc_videotoolbox`).
 - `mkgif`: Generate GIF via `ffmpeg | gifski` from local files or YouTube URLs.
 - `mmb`: Open `my-macos-build` workspace in VS Code.
