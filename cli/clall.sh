@@ -35,6 +35,7 @@ fi
 
 TMPDIR_COUNT="$(mktemp -d -t clall.XXXXXX)"
 trap 'rm -rf "${TMPDIR_COUNT:-}"' EXIT
+mkdir -p "$TMPDIR_COUNT/ok" "$TMPDIR_COUNT/fail"
 
 for REPO in "${REPOS[@]}"; do
   REPO_NAME="$(basename "$REPO" .git)"
@@ -44,10 +45,20 @@ for REPO in "${REPOS[@]}"; do
   fi
   (
     if GIT_TERMINAL_PROMPT=0 git clone --quiet "$REPO"; then
-      touch "$TMPDIR_COUNT/$REPO_NAME"
-      FINISHED="$(find "$TMPDIR_COUNT" -mindepth 1 -maxdepth 1 | wc -l | tr -d ' ')"
+      touch "$TMPDIR_COUNT/ok/$REPO_NAME"
+      FINISHED="$(find "$TMPDIR_COUNT/ok" -mindepth 1 -maxdepth 1 | wc -l | tr -d ' ')"
       printf "Clone [%s/%s] %s ok\n" "$FINISHED" "$TOTAL" "$REPO_NAME"
+    else
+      touch "$TMPDIR_COUNT/fail/$REPO_NAME"
+      printf "Clone %s failed\n" "$REPO_NAME" >&2
     fi
   ) &
 done
 wait
+
+shopt -s nullglob
+FAILED=("$TMPDIR_COUNT/fail"/*)
+shopt -u nullglob
+if [[ ${#FAILED[@]} -gt 0 ]]; then
+  exit 1
+fi

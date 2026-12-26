@@ -1,27 +1,5 @@
-# Homebrew environment (if not already set by zshenv/zprofile)
-if [[ -z "${HOMEBREW_PREFIX:-}" ]]; then
-  if [[ -x "/opt/homebrew/bin/brew" ]]; then
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-  elif [[ -x "/usr/local/bin/brew" ]]; then
-    eval "$(/usr/local/bin/brew shellenv)"
-  fi
-fi
-
-# Ensure unique entries in PATH
-typeset -U path PATH
-
-# PATH configuration
-path=(
-  "$HOME/.local/bin"
-  $path
-)
-if [[ -d "$HOME/go/bin" ]]; then
-  path+=("$HOME/go/bin")
-fi
-export PATH
-
-# fnm (Fast Node Manager)
-if command -v fnm >/dev/null 2>&1; then
+# Interactive fnm shell integration (only initialize once per session)
+if [[ -z "${FNM_MULTISHELL_PATH:-}" ]] && command -v fnm >/dev/null 2>&1; then
   eval "$(fnm env --use-on-cd --shell zsh)"
 fi
 

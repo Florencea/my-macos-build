@@ -1,7 +1,7 @@
 # Disable Apple Terminal session persistence to prevent ~/.zsh_sessions overhead
 export SHELL_SESSIONS_DISABLE=1
 
-# Homebrew environment (only if not already initialized by login shell)
+# Homebrew environment (only if not already initialized)
 if [[ -z "${HOMEBREW_PREFIX:-}" ]]; then
   if [[ -x "/opt/homebrew/bin/brew" ]]; then
     eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -13,17 +13,12 @@ fi
 # Ensure unique entries in PATH
 typeset -U path PATH
 
-# PATH configuration
-path=(
-  "$HOME/.local/bin"
-  $path
-)
+# PATH configuration (static fnm default avoids non-interactive fnm_multishells leaks)
+path=("$HOME/.local/bin" $path)
+if [[ -z "${FNM_MULTISHELL_PATH:-}" && -d "$HOME/.local/share/fnm/aliases/default/bin" ]]; then
+  path=("$HOME/.local/share/fnm/aliases/default/bin" $path)
+fi
 if [[ -d "$HOME/go/bin" ]]; then
   path+=("$HOME/go/bin")
 fi
 export PATH
-
-# fnm (Fast Node Manager)
-if command -v fnm >/dev/null 2>&1; then
-  eval "$(fnm env --use-on-cd --shell zsh)"
-fi

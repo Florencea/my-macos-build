@@ -32,8 +32,15 @@ backup_file() {
   fi
 
   if [[ "$is_json" == true ]]; then
-    jq . "$newest" >"$CONFIG_HOME/$dest_name"
-    rm -f "${matched[@]}"
+    local tmp_json
+    tmp_json="$(mktemp -t ebk.XXXXXX)"
+    if jq . "$newest" >"$tmp_json"; then
+      mv -f "$tmp_json" "$CONFIG_HOME/$dest_name"
+      rm -f "${matched[@]}"
+    else
+      rm -f "$tmp_json"
+      return 1
+    fi
   else
     mv -f "$newest" "$CONFIG_HOME/$dest_name"
     for f in "${matched[@]}"; do

@@ -1,6 +1,6 @@
 ---
 name: modern-web-guidance
-description: Google Chrome & Web Standards guidance engine (HTML5, CSS layout/animations, Web APIs, Accessibility, Core Web Vitals, legacy pattern scan). Query before writing or modifying client-side web UI or browser APIs.
+description: Chrome Web Standards Baseline CLI gateway (HTML5, CSS, Web APIs, ARIA, Core Web Vitals, legacy scan). Query before building client-side UI or web APIs.
 compatibility: Node.js (Active LTS), npm, Modern Browsers (Baseline Widely & Newly Available)
 ---
 

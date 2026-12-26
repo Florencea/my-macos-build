@@ -1,6 +1,6 @@
 ---
 name: go-project-architecture
-description: Lean Go backend workspace blueprint, single static binary layout (cmd/internal/web), pure-Go SQLite and server-rendered HTML conventions, modular .agents/rules splitting, and GitHub Actions CI baseline. Use when scaffolding Go services or trimming bloated AGENTS.md.
+description: Lean single-binary Go workspace blueprint (cmd/internal/web), SQLite/HTML conventions, modular rules, and CI baseline. Use when scaffolding Go services.
 compatibility: Go (Current), SQLite (modernc.org/sqlite), GitHub Actions, Antigravity
 ---
 

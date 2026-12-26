@@ -1,6 +1,6 @@
 ---
 name: common-toolchain
-description: Core CLI toolchain hierarchy, L0-L3 token-saving recon, custom cli/*.sh helpers, local go doc and two-stage llms.txt doc lookups, and Go/fnm/npm workflows. Use when running terminal commands or fetching external docs.
+description: Core CLI hierarchy, L0-L3 recon, local cli/*.sh helpers, go doc/llms.txt doc lookups, and Go/fnm/npm workflows. Use for terminal ops or external docs.
 compatibility: macOS Darwin, Bash 3.2+, Fish, Zsh, Go, fnm, npm
 ---
 

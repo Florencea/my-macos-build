@@ -13,7 +13,7 @@ HOMEBREW_NO_ENV_HINTS=1 brew cleanup
 
 REMOTE_VERSION="$(fnm list-remote --lts --latest 2>/dev/null || true)"
 REMOTE_VERSION="${REMOTE_VERSION%% *}"
-CURRENT_VERSION="$(node -v 2>/dev/null || true)"
+CURRENT_VERSION="$(fnm exec --using=default node -v 2>/dev/null || true)"
 
 if [[ -n "$REMOTE_VERSION" && "$REMOTE_VERSION" != "$CURRENT_VERSION" ]]; then
   printf "Updating Node.js: %s -> %s\n" "${CURRENT_VERSION:-none}" "$REMOTE_VERSION"
@@ -25,7 +25,7 @@ if [[ -n "$REMOTE_VERSION" && "$REMOTE_VERSION" != "$CURRENT_VERSION" ]]; then
   CURRENT_VERSION="$REMOTE_VERSION"
   NPM_VERSION="$(fnm exec --using="$REMOTE_VERSION" npm -v 2>/dev/null || echo "n/a")"
 else
-  NPM_VERSION="$(npm -v 2>/dev/null || echo "n/a")"
+  NPM_VERSION="$(fnm exec --using=default npm -v 2>/dev/null || echo "n/a")"
 fi
 
 GO_VERSION="$(go env GOVERSION 2>/dev/null || echo "n/a")"

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# macOS bootstrap installer and local dotfiles/plugins/CLI sync
+# Usage: ./scripts/install.sh [--sync]
 set -euo pipefail
 
 readonly BHPD_ROOT_CA_B64="LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNCRENDQWF1Z0F3SUJBZ0lCQURBS0JnZ3Foa2pPUFFRREFqQThNUXN3Q1FZRFZRUUdFd0pVVnpFTk1Bc0cKQTFVRUNnd0VRa2hRUkRFZU1Cd0dBMVVFQXd3VlFraFFSQ0JKYm5SbGNtNWhiQ0JTYjI5MElFTkJNQjRYRFRJMgpNRGt4T1RFMU1qRXdPVm9YRFRNMk1Ea3hOakUxTWpFd09Wb3dQREVMTUFrR0ExVUVCaE1DVkZjeERUQUxCZ05WCkJBb01CRUpJVUVReEhqQWNCZ05WQkFNTUZVSklVRVFnU1c1MFpYSnVZV3dnVW05dmRDQkRRVEJaTUJNR0J5cUcKU000OUFnRUdDQ3FHU000OUF3RUhBMElBQk95elJsUngvMGR6SjBScDlkYTFiQmdCSmxMbFpqU0NmcFN6ZjBMcQpaeWRjeFo0c1NmWENuTyt4MUhZU1JEa3Y0RGlnYVZwckhaUE1OYldjQ1FsRnBsK2pnWjB3Z1pvd053WUpZSVpJCkFZYjRRZ0VOQkNvV0tFOVFUbk5sYm5ObElFZGxibVZ5WVhSbFpDQkRaWEowYVdacFkyRjBaU0JCZFhSb2IzSnAKZEhrd0hRWURWUjBPQkJZRUZBZitMVWdDeTNKKzEwMEcwdUJHQ1JVWVMvQnRNQjhHQTFVZEl3UVlNQmFBRkFmKwpMVWdDeTNKKzEwMEcwdUJHQ1JVWVMvQnRNQThHQTFVZEV3RUIvd1FGTUFNQkFmOHdEZ1lEVlIwUEFRSC9CQVFECkFnR0dNQW9HQ0NxR1NNNDlCQU1DQTBjQU1FUUNJRmxqSXZKenIyWHJ5Y0FvYzgybVpjU2J3QzRPa1h3NExkQ3IKcU13SlpDWkRBaUJub2xGWjdLRUhtZWlUOU5xYUpmSEtSeW5rMzAwUDhSaDd1eDl2cWZIemNRPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
@@ -196,220 +198,92 @@ configure_git_and_hostname() {
 }
 
 resolve_repo_dir() {
-  local script_path script_dir repo_dir=""
-  if [[ -f "$0" ]]; then
-    script_path="$(realpath "$0" 2>/dev/null || printf '%s' "$0")"
-    script_dir="$(cd "$(dirname "$script_path")" && pwd)"
-    repo_dir="$(dirname "$script_dir")"
-  fi
-  if [[ ! -d "${repo_dir:-}/configs" ]]; then
-    if [[ -d "$HOME/Developer/my-macos-build/configs" ]]; then
-      repo_dir="$HOME/Developer/my-macos-build"
-    else
-      repo_dir=""
-    fi
+  local script_path repo_dir
+  script_path="$(realpath "$0")"
+  repo_dir="$(cd "$(dirname "$script_path")/.." && pwd)"
+  if [[ ! -d "$repo_dir/configs" || ! -d "$repo_dir/plugins" || ! -d "$repo_dir/cli" ]]; then
+    printf "Error: local my-macos-build repository not found at %s\n" "$repo_dir" >&2
+    exit 1
   fi
   printf '%s' "$repo_dir"
 }
 
-fetch_file() {
-  local repo_dir="$1"
-  local rel_path="$2"
-  local dest_path="$3"
-  local src_path="${repo_dir:-}/$rel_path"
+copy_file() {
+  local src_path="$1"
+  local dest_path="$2"
 
   mkdir -p "$(dirname "$dest_path")"
-
-  if [[ -n "${repo_dir:-}" && -f "$src_path" ]]; then
-    if [[ -L "$dest_path" ]]; then
-      rm -f "$dest_path"
-    fi
-    if [[ ! -f "$dest_path" ]] || ! cmp -s "$src_path" "$dest_path"; then
-      cp -f "$src_path" "$dest_path"
-    fi
-  else
-    local encoded_path="${rel_path// /%20}"
-    local tmp_file
-    tmp_file="$(mktemp -t mmb_fetch.XXXXXX)"
-    if curl -fsSL "https://raw.githubusercontent.com/Florencea/my-macos-build/main/$encoded_path" -o "$tmp_file"; then
-      if [[ -L "$dest_path" ]]; then
-        rm -f "$dest_path"
-      fi
-      if [[ ! -f "$dest_path" ]] || ! cmp -s "$tmp_file" "$dest_path"; then
-        cp -f "$tmp_file" "$dest_path"
-      fi
-      rm -f "$tmp_file"
-    else
-      rm -f "$tmp_file"
-      return 1
-    fi
+  if [[ -L "$dest_path" ]]; then
+    rm -f "$dest_path"
+  fi
+  if [[ ! -f "$dest_path" ]] || ! cmp -s "$src_path" "$dest_path"; then
+    cp -f "$src_path" "$dest_path"
   fi
 }
 
 deploy_dotfiles() {
   local repo_dir="$1"
+  local f base
 
   mkdir -p "$HOME/.config/git/hooks"
-  fetch_file "$repo_dir" "configs/git/hooks/pre-commit.sh" "$HOME/.config/git/hooks/pre-commit"
-  chmod +x "$HOME/.config/git/hooks/pre-commit"
+  shopt -s nullglob
+  for f in "$repo_dir"/configs/git/hooks/*.sh; do
+    base="$(basename "$f" .sh)"
+    copy_file "$f" "$HOME/.config/git/hooks/$base"
+    chmod +x "$HOME/.config/git/hooks/$base"
+  done
   git config --global core.hooksPath "$HOME/.config/git/hooks"
 
-  fetch_file "$repo_dir" "configs/bash/bash_profile" "$HOME/.bash_profile"
-  fetch_file "$repo_dir" "configs/bash/bashrc" "$HOME/.bashrc"
+  copy_file "$repo_dir/configs/bash/bash_profile" "$HOME/.bash_profile"
+  copy_file "$repo_dir/configs/bash/bashrc" "$HOME/.bashrc"
 
   [[ -f "$HOME/.hushlogin" ]] || touch "$HOME/.hushlogin"
-  fetch_file "$repo_dir" "configs/zsh/zshenv" "$HOME/.zshenv"
-  fetch_file "$repo_dir" "configs/zsh/zprofile" "$HOME/.zprofile"
-  fetch_file "$repo_dir" "configs/zsh/zshrc" "$HOME/.zshrc"
+  copy_file "$repo_dir/configs/zsh/zshenv" "$HOME/.zshenv"
+  copy_file "$repo_dir/configs/zsh/zprofile" "$HOME/.zprofile"
+  copy_file "$repo_dir/configs/zsh/zshrc" "$HOME/.zshrc"
 
-  mkdir -p "$HOME/.config/fish/conf.d" "$HOME/.config/fish/functions" "$HOME/.config/fish/completions"
-  fetch_file "$repo_dir" "configs/fish/config.fish" "$HOME/.config/fish/config.fish"
-  fetch_file "$repo_dir" "configs/fish/conf.d/00-paths.fish" "$HOME/.config/fish/conf.d/00-paths.fish"
-  fetch_file "$repo_dir" "configs/fish/conf.d/fnm.fish" "$HOME/.config/fish/conf.d/fnm.fish"
-  fetch_file "$repo_dir" "configs/fish/functions/fish_prompt.fish" "$HOME/.config/fish/functions/fish_prompt.fish"
-
-  local -a fish_completions=(clall ebk mkclp mkgif mmb rea ua)
-  local comp
-  for comp in "${fish_completions[@]}"; do
-    fetch_file "$repo_dir" "configs/fish/completions/$comp.fish" "$HOME/.config/fish/completions/$comp.fish"
+  copy_file "$repo_dir/configs/fish/config.fish" "$HOME/.config/fish/config.fish"
+  for f in "$repo_dir"/configs/fish/conf.d/*.fish; do
+    copy_file "$f" "$HOME/.config/fish/conf.d/$(basename "$f")"
   done
-
-  # Clean up legacy Zsh completions and removed command completions
-  local -a legacy_cmds=(clall ebk mdig mkclp mkgif mmb rea ua unodev up upnpmv webread)
-  for comp in "${legacy_cmds[@]}"; do
-    rm -f "$HOME/.local/share/zsh/site-functions/_$comp"
+  for f in "$repo_dir"/configs/fish/functions/*.fish; do
+    copy_file "$f" "$HOME/.config/fish/functions/$(basename "$f")"
   done
-  rmdir "$HOME/.local/share/zsh/site-functions" 2>/dev/null || true
-  rmdir "$HOME/.config/zsh/functions" 2>/dev/null || true
-
-  local -a removed_fish_completions=(mdig unodev up upnpmv webread)
-  for comp in "${removed_fish_completions[@]}"; do
-    rm -f "$HOME/.config/fish/completions/$comp.fish"
+  for f in "$repo_dir"/configs/fish/completions/*.fish; do
+    copy_file "$f" "$HOME/.config/fish/completions/$(basename "$f")"
   done
-}
-
-sync_plugin_dir() {
-  local repo_dir="$1"
-  local plugin_name="$2"
-  local src_dir="$repo_dir/plugins/$plugin_name"
-  local dest_dir="$HOME/.gemini/config/plugins/$plugin_name"
-
-  mkdir -p "$dest_dir"
-  if [[ -n "${repo_dir:-}" && -d "$src_dir" ]]; then
-    if ! diff -qr -x '.DS_Store' "$src_dir" "$dest_dir" >/dev/null 2>&1; then
-      if [[ -n "$dest_dir" && -d "$dest_dir" ]]; then
-        rm -rf "${dest_dir:?}"
-      fi
-      mkdir -p "$dest_dir"
-      cp -R -c "$src_dir/." "$dest_dir/"
-      find "$dest_dir" -name '.DS_Store' -delete 2>/dev/null || true
-    fi
-  else
-    fetch_file "$repo_dir" "plugins/$plugin_name/plugin.json" "$dest_dir/plugin.json"
-    if [[ "$plugin_name" == "modern-web-stack" ]]; then
-      local -a web_rules=(node-ts.md web-ui.md)
-      local rule_file
-      for rule_file in "${web_rules[@]}"; do
-        fetch_file "$repo_dir" "plugins/$plugin_name/rules/$rule_file" "$dest_dir/rules/$rule_file"
-      done
-      rm -f "$dest_dir/rules/AGENTS.md" "$dest_dir/rules/modern-web-stack.md" "$dest_dir/rules/ci-workflows.md" "$dest_dir/rules/react-ui.md"
-    elif [[ "$plugin_name" == "modern-go-stack" ]]; then
-      fetch_file "$repo_dir" "plugins/$plugin_name/rules/go-backend.md" "$dest_dir/rules/go-backend.md"
-    elif [[ "$plugin_name" == "common-modern-tools" ]]; then
-      fetch_file "$repo_dir" "plugins/$plugin_name/rules/AGENTS.md" "$dest_dir/rules/AGENTS.md"
-      fetch_file "$repo_dir" "plugins/$plugin_name/rules/ci-workflows.md" "$dest_dir/rules/ci-workflows.md"
-    else
-      fetch_file "$repo_dir" "plugins/$plugin_name/rules/AGENTS.md" "$dest_dir/rules/AGENTS.md"
-    fi
-  fi
+  shopt -u nullglob
 }
 
 deploy_antigravity_plugins() {
   local repo_dir="$1"
+  local manifest src_dir plugin_name dest_dir staging_dir
 
-  sync_plugin_dir "$repo_dir" "common-modern-tools"
-  sync_plugin_dir "$repo_dir" "macos-modern-tools"
-  sync_plugin_dir "$repo_dir" "modern-go-stack"
-  sync_plugin_dir "$repo_dir" "modern-web-stack"
+  mkdir -p "$HOME/.gemini/config/plugins"
+  shopt -s nullglob
+  for manifest in "$repo_dir"/plugins/*/plugin.json; do
+    src_dir="$(dirname "$manifest")"
+    plugin_name="$(basename "$src_dir")"
+    dest_dir="$HOME/.gemini/config/plugins/$plugin_name"
 
-  if [[ ! -d "$repo_dir/plugins" ]]; then
-    fetch_file "$repo_dir" "plugins/common-modern-tools/skills/common-toolchain/SKILL.md" "$HOME/.gemini/config/plugins/common-modern-tools/skills/common-toolchain/SKILL.md"
-    fetch_file "$repo_dir" "plugins/common-modern-tools/skills/common-toolchain/references/docs-matrix.md" "$HOME/.gemini/config/plugins/common-modern-tools/skills/common-toolchain/references/docs-matrix.md"
-    fetch_file "$repo_dir" "plugins/macos-modern-tools/skills/macos-toolchain/SKILL.md" "$HOME/.gemini/config/plugins/macos-modern-tools/skills/macos-toolchain/SKILL.md"
-    fetch_file "$repo_dir" "plugins/modern-go-stack/skills/go-project-architecture/SKILL.md" "$HOME/.gemini/config/plugins/modern-go-stack/skills/go-project-architecture/SKILL.md"
-    fetch_file "$repo_dir" "plugins/modern-go-stack/skills/go-project-architecture/resources/go-ci-workflow-template.yml" "$HOME/.gemini/config/plugins/modern-go-stack/skills/go-project-architecture/resources/go-ci-workflow-template.yml"
-    fetch_file "$repo_dir" "plugins/modern-go-stack/skills/go-project-architecture/resources/lean-go-agents-template.md" "$HOME/.gemini/config/plugins/modern-go-stack/skills/go-project-architecture/resources/lean-go-agents-template.md"
-
-    local -a web_skills=(modern-web-guidance node-project-architecture)
-    local skill
-    for skill in "${web_skills[@]}"; do
-      fetch_file "$repo_dir" "plugins/modern-web-stack/skills/$skill/SKILL.md" "$HOME/.gemini/config/plugins/modern-web-stack/skills/$skill/SKILL.md"
-    done
-
-    local -a removed_web_skills=(modern-hono-drizzle modern-nodejs modern-react-tailwind modern-typescript tanstack-router)
-    local removed_skill_dir
-    for skill in "${removed_web_skills[@]}"; do
-      removed_skill_dir="$HOME/.gemini/config/plugins/modern-web-stack/skills/$skill"
-      if [[ -n "$removed_skill_dir" && -d "$removed_skill_dir" ]]; then
-        rm -rf "${removed_skill_dir:?}"
-      fi
-    done
-
-    local -a arch_resources=(
-      ci-workflow-template.yml
-      lean-agents-template.md
-      npmrc-template
-    )
-    local res
-    for res in "${arch_resources[@]}"; do
-      fetch_file "$repo_dir" "plugins/modern-web-stack/skills/node-project-architecture/resources/$res" "$HOME/.gemini/config/plugins/modern-web-stack/skills/node-project-architecture/resources/$res"
-    done
-
-    local -a removed_arch_resources=(
-      ci-workflows-rule-template.md
-      lint-tailwind-template.ts
-      package-json-template.json
-      vite-config-template.ts
-      vscode-extensions-template.json
-      vscode-settings-template.json
-    )
-    for res in "${removed_arch_resources[@]}"; do
-      rm -f "$HOME/.gemini/config/plugins/modern-web-stack/skills/node-project-architecture/resources/$res"
-    done
-  fi
-
-  # Clean up legacy standalone rules and skills migrated into plugins
-  local -a legacy_rules=(ci-workflows macos-execution modern-nodejs modern-react-tailwind modern-testing modern-typescript)
-  local rule
-  for rule in "${legacy_rules[@]}"; do
-    rm -f "$HOME/.gemini/config/rules/$rule.md"
-  done
-  rmdir "$HOME/.gemini/config/rules" 2>/dev/null || true
-
-  local -a legacy_skills=(macos-toolchain modern-nodejs modern-react-tailwind modern-typescript node-project-architecture tanstack-router)
-  local skill_dir
-  for skill in "${legacy_skills[@]}"; do
-    skill_dir="$HOME/.gemini/config/skills/$skill"
-    if [[ -n "$skill_dir" && -d "$skill_dir" ]]; then
-      rm -rf "${skill_dir:?}"
+    if [[ -d "$dest_dir" ]] && diff -qr -x '.DS_Store' "$src_dir" "$dest_dir" >/dev/null 2>&1; then
+      continue
     fi
+
+    staging_dir="${dest_dir}.tmp.$$"
+    rm -rf "${staging_dir:?}"
+    mkdir -p "$staging_dir"
+    cp -R -c "$src_dir/." "$staging_dir/" 2>/dev/null || cp -R "$src_dir/." "$staging_dir/"
+    find "$staging_dir" -name '.DS_Store' -delete 2>/dev/null || true
+    rm -rf "${dest_dir:?}"
+    mv "$staging_dir" "$dest_dir"
   done
-  rmdir "$HOME/.gemini/config/skills" 2>/dev/null || true
+  shopt -u nullglob
 }
 
 link_cli_scripts() {
   local repo_dir="$1"
-  local cli_dir=""
-
-  if [[ -n "${repo_dir:-}" && -d "$repo_dir/cli" ]]; then
-    cli_dir="$repo_dir/cli"
-  elif [[ -d "$HOME/Developer/my-macos-build/cli" ]]; then
-    cli_dir="$HOME/Developer/my-macos-build/cli"
-  fi
-
-  if [[ -z "$cli_dir" ]]; then
-    return 0
-  fi
+  local cli_dir="$repo_dir/cli"
 
   mkdir -p "$HOME/.local/bin"
 
@@ -432,7 +306,7 @@ link_cli_scripts() {
     done
   fi
 
-  # Prune broken symlinks whose target pointed into $cli_dir (including legacy cli/bin/*)
+  # Prune broken symlinks whose target pointed into $cli_dir
   local -a bin_entries=()
   local link target
   shopt -s nullglob
@@ -561,40 +435,30 @@ configure_apps() {
 }
 
 setup_node_fnm() {
-  if command -v fnm >/dev/null 2>&1; then
-    eval "$(fnm env --shell bash)"
-    local fnm_installed
-    fnm_installed="$(fnm list 2>/dev/null || true)"
-    if ! grep -Eq 'v[0-9]+\.[0-9]+\.[0-9]+.*default' <<<"$fnm_installed"; then
-      fnm install --lts
-      fnm default lts-latest
-    fi
-    fnm exec --using=default npm config set \
-      audit false \
-      engine-strict true \
-      fund false \
-      ignore-scripts true \
-      install-strategy linked \
-      min-release-age 7 \
-      save-exact true \
-      strict-peer-deps true
+  local repo_dir="$1"
+  local npmrc_template="$repo_dir/plugins/modern-web-stack/skills/node-project-architecture/resources/npmrc-template"
+
+  if ! command -v fnm >/dev/null 2>&1; then
+    return 0
   fi
 
-  local legacy_opt="$HOME/.local/opt"
-  if [[ -d "$legacy_opt" ]]; then
-    local -a legacy_dirs=()
-    local legacy_node_dir
-    shopt -s nullglob
-    legacy_dirs=("$legacy_opt"/node*)
-    shopt -u nullglob
-    if [[ ${#legacy_dirs[@]} -gt 0 ]]; then
-      for legacy_node_dir in "${legacy_dirs[@]}"; do
-        if [[ -n "$legacy_node_dir" && -d "$legacy_node_dir" ]]; then
-          rm -rf "${legacy_node_dir:?}"
-        fi
-      done
-    fi
-    rmdir "$legacy_opt" 2>/dev/null || true
+  eval "$(fnm env --shell bash)"
+  local fnm_installed
+  fnm_installed="$(fnm list 2>/dev/null || true)"
+  if ! grep -Eq 'v[0-9]+\.[0-9]+\.[0-9]+.*default' <<<"$fnm_installed"; then
+    fnm install --lts
+    fnm default lts-latest
+  fi
+
+  local -a npm_args=()
+  local key val
+  while IFS='=' read -r key val; do
+    [[ -z "$key" || "$key" == \#* ]] && continue
+    npm_args+=("$key" "$val")
+  done <"$npmrc_template"
+
+  if [[ ${#npm_args[@]} -gt 0 ]]; then
+    fnm exec --using=default npm config set "${npm_args[@]}"
   fi
 }
 
@@ -605,23 +469,41 @@ restart_input_services() {
 }
 
 main() {
+  local sync_only=false
+  case "${1:-}" in
+    "") ;;
+    --sync)
+      sync_only=true
+      ;;
+    *)
+      printf "Usage: %s [--sync]\n" "$0" >&2
+      exit 2
+      ;;
+  esac
+
+  local repo_dir
+  repo_dir="$(resolve_repo_dir)"
+
+  if [[ "$sync_only" == true ]]; then
+    deploy_dotfiles "$repo_dir"
+    deploy_antigravity_plugins "$repo_dir"
+    link_cli_scripts "$repo_dir"
+    return 0
+  fi
+
   init_sudo_touchid
   install_internal_cas
   setup_homebrew
   configure_macos_defaults
   disable_spotlight_and_siri
   configure_git_and_hostname
-
-  local repo_dir
-  repo_dir="$(resolve_repo_dir)"
-
   deploy_dotfiles "$repo_dir"
   deploy_antigravity_plugins "$repo_dir"
   link_cli_scripts "$repo_dir"
   install_packages
   configure_fish_shell
   configure_apps
-  setup_node_fnm
+  setup_node_fnm "$repo_dir"
   restart_input_services
 }
 

@@ -1,6 +1,6 @@
 ---
 name: macos-toolchain
-description: macOS Darwin recipes for Bash 3.2 portability, Fish fish_indent/fish_add_path, Zsh *(N) nullglob, shfmt verification, APFS cp -R -c cloning, Gatekeeper xattr, Darwin telemetry, and defaults/PlistBuddy. Use when authoring macOS scripts or configuring Darwin settings.
+description: macOS Darwin recipes for Bash 3.2, Fish, Zsh, APFS CoW cloning, Gatekeeper xattr, BSD tools, and defaults/PlistBuddy. Use when authoring macOS scripts.
 compatibility: macOS Darwin, Bash 3.2+, Fish, Zsh
 ---
 
