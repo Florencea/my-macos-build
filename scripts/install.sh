@@ -486,14 +486,14 @@ restart_input_services() {
 main() {
   local sync_only=false
   case "${1:-}" in
-    "") ;;
-    --sync)
-      sync_only=true
-      ;;
-    *)
-      printf "Usage: %s [--sync]\n" "$0" >&2
-      exit 2
-      ;;
+  "") ;;
+  --sync)
+    sync_only=true
+    ;;
+  *)
+    printf "Usage: %s [--sync]\n" "$0" >&2
+    exit 2
+    ;;
   esac
 
   local repo_dir

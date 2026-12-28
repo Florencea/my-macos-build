@@ -560,7 +560,7 @@
 	<key>WindowTitle</key>
 	<string> </string>
 	<key>columnCount</key>
-	<integer>108</integer>
+	<integer>120</integer>
 	<key>name</key>
 	<string>GitHub Dark</string>
 	<key>noWarnProcesses</key>
@@ -575,7 +575,7 @@
 		</dict>
 	</array>
 	<key>rowCount</key>
-	<integer>34</integer>
+	<integer>30</integer>
 	<key>shellExitAction</key>
 	<integer>2</integer>
 	<key>type</key>
