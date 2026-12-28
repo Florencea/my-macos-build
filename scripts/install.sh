@@ -399,7 +399,8 @@ install_formulas() {
 install_packages() {
   install_casks \
     1password-cli \
-    font-sf-mono \
+    font-inter \
+    font-jetbrains-mono \
     istat-menus@6 \
     logi-options+ \
     1password \
