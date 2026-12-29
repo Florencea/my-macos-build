@@ -1,5 +1,5 @@
 {
-  "version": "2026.1223.54",
+  "version": "2026.1228.1533",
   "showBlockedCount": false,
   "filteringModes": {
     "none": [],
@@ -91,7 +91,9 @@
         ".resource-info > ul > li:nth-child(8)",
         ".user-sidebar > .box:last-child",
         "a.download-pp",
-        "div.clear:has(a[href=\"/topics/add\"])"
+        "div.clear:has(a[href=\"/topics/add\"])",
+        "div[id='1280_ad']",
+        "div[id='1280_adv']"
       ]
     ],
     [
@@ -176,7 +178,6 @@
     "books.com.tw##.page-content.with-app-banner #content:style(padding-top:70px !important)",
     "books.com.tw##.page-content.with-app-banner #header_v2:style(top:0 !important)",
     "coolpc.com.tw##*:style(font-family:var(--stylus-font-sans-serif) !important)",
-    "dmhy.org##body:style(font-family:var(--stylus-font-sans-serif) !important)",
     "exhentai.org##.gl4t:hover:style(max-height:none !important)",
     "exhentai.org##body:style(font-family:var(--stylus-font-sans-serif) !important)",
     "e-hentai.org##.gl4t:hover:style(max-height:none !important)",
@@ -271,6 +272,7 @@
     "nebula.zyxel.com##body:style(--mat-table-row-item-label-text-weight:400 !important)",
     "nebula.zyxel.com##body:style(--mat-table-footer-supporting-text-weight:400 !important)",
     "nebula.zyxel.com##body:style(--mat-tooltip-supporting-text-weight:400 !important)",
+    "share.dmhy.org##body:style(font-family:var(--stylus-font-sans-serif) !important)",
     "pts.org.tw##:root:style(color-scheme:light dark)",
     "pts.org.tw##:root:style(--stylus-pts-link-light:var(--primary-color))",
     "pts.org.tw##:root:style(--stylus-pts-link-dark:#83c1fc)",
