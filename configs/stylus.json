@@ -154,12 +154,6 @@
         ]
       },
       {
-        "code": "body {\n    font-family: var(--stylus-font-sans-serif) !important;\n}",
-        "domains": [
-          "dmhy.org"
-        ]
-      },
-      {
         "code": "#gpt-leaderboard-ad,\n.breaker-ad,\n.piano-inline-newsletter,\n.standard-article-vertical-ad,\ndiv:has(> #gpt-ad-vertical-bottom) {\n    display: none !important;\n}",
         "domains": [
           "www.elle.com"
@@ -227,7 +221,7 @@
         ]
       },
       {
-        "code": ".announce,\na.download-pp,\ndiv.clear:has(a[href=\"/topics/add\"]),\n.resource-info > ul > li:nth-child(4),\n.resource-info > ul > li:nth-child(5),\n.resource-info > ul > li:nth-child(8),\n.user-sidebar > .box:last-child,\n#tabs-1 > p:nth-child(1),\n#tabs-1 > p:nth-child(7),\n#tabs-1 > p:nth-child(8),\n#tabs-1 > p:nth-child(9),\n#recent-commnet {\n    display: none !important;\n}",
+        "code": "body {\n    font-family: var(--stylus-font-sans-serif) !important;\n}\n.announce,\na.download-pp,\ndiv.clear:has(a[href=\"/topics/add\"]),\n.resource-info > ul > li:nth-child(4),\n.resource-info > ul > li:nth-child(5),\n.resource-info > ul > li:nth-child(8),\n.user-sidebar > .box:last-child,\n#tabs-1 > p:nth-child(1),\n#tabs-1 > p:nth-child(7),\n#tabs-1 > p:nth-child(8),\n#tabs-1 > p:nth-child(9),\n#recent-commnet,\ndiv[id='1280_ad'],\ndiv[id='1280_adv'] {\n    display: none !important;\n}",
         "domains": [
           "share.dmhy.org"
         ]
@@ -275,9 +269,9 @@
         ]
       }
     ],
-    "updateDate": 1793969811869,
+    "updateDate": 1798550168250,
     "_id": "01ce6566-808b-454e-a10c-6a91f3ec5ff0",
-    "_rev": 1793969811869,
+    "_rev": 1798550168250,
     "id": 1
   },
   {
