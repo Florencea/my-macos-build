@@ -168,7 +168,7 @@
     "*##:root:style(--stylus-text-light:#000)",
     "*##:root:style(--stylus-bg-input-dark:#383838)",
     "*##:root:style(--stylus-bg-input-light:#e0e0e0)",
-    "*##:root:style(--stylus-font-sans-serif:InterVariable, 'Sarasa Gothic TC', sans-serif)",
+    "*##:root:style(--stylus-font-sans-serif:InterVariable, 'Inter Variable Text', 'Sarasa Gothic TC', sans-serif)",
     "*##:root:style(--stylus-font-monospace:'JetBrains Mono', monospace)",
     "*##*:style(text-rendering:auto !important)",
     "*##*:style(font-kerning:normal !important)",
