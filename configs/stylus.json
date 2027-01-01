@@ -179,12 +179,6 @@
         ]
       },
       {
-        "code": ":where(.theme-host):where(.enable-lm-locale-line-height):not(:lang(be),:lang(bg),:lang(cs),:lang(da),:lang(de),:lang(el),:lang(en),:lang(es),:lang(et),:lang(fi),:lang(fr),:lang(he),:lang(hr),:lang(hu),:lang(it),:lang(lt),:lang(lv),:lang(mk),:lang(nl),:lang(no),:lang(pl),:lang(pt),:lang(ro),:lang(ru),:lang(sk),:lang(sl),:lang(sr),:lang(sv),:lang(uk),:lang(my),:lang(te)) {\n    --gem-sys-typography-markdown-type-scale--p-line-height: 1.75rem;\n}",
-        "domains": [
-          "gemini.google.com"
-        ]
-      },
-      {
         "code": ":root {\n    color-scheme: light dark;\n    --stylus-ithome-color-link-dark: #66ccff;\n    --stylus-ithome-color-link-light: #1badf8;\n}\n\nbody > :not(.main-container),\n[id*='block-block-'],\n[id*='block-views-hot-news-block-'],\n#page-header > :not(.page-header),\naside[role=\"complementary\"],\n.pagination > ul > li:not(.prev):not(.next) {\n    display: none !important;\n}\n\n.main-container > div.row-fluid {\n    display: flex !important;\n    justify-content: center !important;\n}\n\n#page-header {\n    display: flex !important;\n    justify-content: center !important;\n    width: 100% !important;\n}\n\nh1.page-header {\n    font-size: 1.5rem !important;\n    text-align: left !important;\n    padding-top: 3rem !important;\n}\n\n.content {\n    padding-left: 0 !important;\n    margin: 0 1rem !important;\n}\n\n.img-wrapper .caption {\n    padding: 6px 0 !important;\n    background-color: transparent !important;\n}\n\n.view-content {\n    display: flex !important;\n    justify-content: space-around !important;\n    flex-wrap: wrap !important;\n}\n\n.row-fluid .span4 {\n    width: 400px !important;\n    flex-shrink: 0 !important;\n    margin: 1rem 0 !important;\n}\n\n.channel-item {\n    height: auto !important;\n    background-color: transparent !important;\n    max-height: 600px !important;\n}\n\n.channel-item .title {\n    font-size: 1rem !important;\n    font-weight: 400 !important;\n    line-height: 1.6 !important;\n    display: block !important;\n    margin-bottom: 2rem !important;\n}\n\n.post-at {\n    display: block !important;\n}\n\n.photo img {\n    width: 100% !important;\n}\n\n#block-views-view-news-expert-profile {\n    margin: auto !important;\n}\n\np > img {\n    width: 100% !important;\n    height: auto !important;\n    display: block !important;\n    margin: 0 auto !important;\n}\n\n.pagination ul {\n    box-shadow: none !important;\n}\n\n.pagination > ul > li > a {\n    border: none !important;\n    background-color: transparent !important;\n}\n\nbody {\n    font-family: var(--stylus-font-sans-serif) !important;\n    background-color: light-dark(var(--stylus-bg-light), var(--stylus-bg-dark)) !important;\n    color: light-dark(var(--stylus-text-light), var(--stylus-text-dark)) !important;\n}\n.main-container {\n    background-color: light-dark(var(--stylus-bg-light), var(--stylus-bg-dark)) !important;\n}\n.img-wrapper .caption,\n.page-node .page-header,\n.submitted,\n.submitted .created,\n.submitted .pub-wording,\np span,\nblockquote p,\n.summary {\n    color: light-dark(var(--stylus-text-light), var(--stylus-text-dark)) !important;\n}\na,\na span,\na:hover,\n.pagination > ul > li > a {\n    color: light-dark(var(--stylus-ithome-color-link-light), var(--stylus-ithome-color-link-dark)) !important;\n}",
         "domains": [
           "www.ithome.com.tw"
@@ -239,7 +233,7 @@
         ]
       },
       {
-        "code": ".fui-FluentProviderr0 {\n    --fontFamilyBase: sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, \"Apple Color Emoji\", \"Segoe UI Emoji\" !important;\n    --fontFamilyMonospace: monospace, 'Cascadia Mono', Consolas, ui-monospace, Menlo, Monaco !important;\n}",
+        "code": ".fui-FluentProviderr0 {\n    --fontFamilyBase: var(--stylus-font-sans-serif) !important;\n    --fontFamilyMonospace: var(--stylus-font-monospace) !important;\n}",
         "domains": [
           "teams.live.com"
         ]
@@ -269,9 +263,9 @@
         ]
       }
     ],
-    "updateDate": 1798813004104,
+    "updateDate": 1798813455802,
     "_id": "01ce6566-808b-454e-a10c-6a91f3ec5ff0",
-    "_rev": 1798813004104,
+    "_rev": 1798813455802,
     "id": 1
   },
   {
