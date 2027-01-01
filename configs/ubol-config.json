@@ -13,108 +13,9 @@
     [
       "books.com.tw",
       [
-        "#app_banner",
+        ".header_pop",
         ".ad_pop",
-        ".header_pop"
-      ]
-    ],
-    [
-      "hn.algolia.com",
-      [
-        ".PoweredBy"
-      ]
-    ],
-    [
-      "m.mobile01.com",
-      [
-        "#_popIniFrame",
-        "#share-bar",
-        ".app-open-btn",
-        "div:has(> [aria-label=\"cookieconsent\"])"
-      ]
-    ],
-    [
-      "macrumors.com",
-      [
-        "#featured_slider",
-        "div:has(> #featured_slider2)",
-        "div[class^=\"social--\"]"
-      ]
-    ],
-    [
-      "nebula.zyxel.com",
-      [
-        "nui-banner:has(.license-banner)"
-      ]
-    ],
-    [
-      "pts.org.tw",
-      [
-        "#backTop",
-        "#header",
-        ".article-info",
-        ".article-title + div:has(>div>span>time)",
-        ".break-news-container > .news-list > li > div > .tag-list",
-        ".container > div > aside",
-        ".cookie-flex",
-        ".editor-recommend-area",
-        ".embed-responsive:has(iframe)",
-        ".main-footer",
-        ".program-mask",
-        ".raw-html-embed",
-        ".relative-news-list",
-        ".share-list",
-        ".site-banner",
-        ".tag-list",
-        ".v2-chrome",
-        "body > .article-main-info > .container > .row > .col-lg-8 > .tag-list",
-        "body > .container",
-        "body > .container:has(.fb-comments)",
-        "body > article > .container > .row > .col-lg-2",
-        "body > article > .container > .row > .col-lg-8 > :not(.post-article)",
-        "div[x-data='headerBar']",
-        "div[x-data=privacyAlert]",
-        "nav[aria-label='breadcrumb']"
-      ]
-    ],
-    [
-      "share.dmhy.org",
-      [
-        "#recent-commnet",
-        "#tabs-1 > p:nth-child(1)",
-        "#tabs-1 > p:nth-child(7)",
-        "#tabs-1 > p:nth-child(8)",
-        "#tabs-1 > p:nth-child(9)",
-        ".announce",
-        ".resource-info > ul > li:nth-child(4)",
-        ".resource-info > ul > li:nth-child(5)",
-        ".resource-info > ul > li:nth-child(8)",
-        ".user-sidebar > .box:last-child",
-        "a.download-pp",
-        "div.clear:has(a[href=\"/topics/add\"])",
-        "div[id='1280_ad']",
-        "div[id='1280_adv']"
-      ]
-    ],
-    [
-      "techbang.com",
-      [
-        "#sidebar",
-        "#topShare",
-        ".article > :not(.content):not(.header):not(.article-wrapper)",
-        ".float-top",
-        ".headline",
-        ".nav-header-holder > :not(.site-logo)",
-        ".newsletter2in1",
-        "div:has(> .google-dfp):not(.main-content)",
-        "div[class^=ad]",
-        "div[id*=crazy_ad]"
-      ]
-    ],
-    [
-      "vite.dev",
-      [
-        ".VPDocAside > :not(.VPDocAsideOutline)"
+        "#app_banner"
       ]
     ],
     [
@@ -130,12 +31,20 @@
     [
       "www.ithome.com.tw",
       [
-        "#page-header > :not(.page-header)",
-        ".pagination > ul > li:not(.prev):not(.next)",
+        "body > :not(.main-container)",
         "[id*='block-block-']",
         "[id*='block-views-hot-news-block-']",
+        "#page-header > :not(.page-header)",
         "aside[role=\"complementary\"]",
-        "body > :not(.main-container)"
+        ".pagination > ul > li:not(.prev):not(.next)"
+      ]
+    ],
+    [
+      "macrumors.com",
+      [
+        "#featured_slider",
+        "div:has(> #featured_slider2)",
+        "div[class^=\"social--\"]"
       ]
     ],
     [
@@ -148,6 +57,21 @@
       ]
     ],
     [
+      "m.mobile01.com",
+      [
+        "#_popIniFrame",
+        "#share-bar",
+        ".app-open-btn",
+        "div:has(> [aria-label=\"cookieconsent\"])"
+      ]
+    ],
+    [
+      "nebula.zyxel.com",
+      [
+        "nui-banner:has(.license-banner)"
+      ]
+    ],
+    [
       "www.newsmarket.com.tw",
       [
         "#mob-bot-share",
@@ -155,9 +79,85 @@
       ]
     ],
     [
+      "share.dmhy.org",
+      [
+        ".announce",
+        "a.download-pp",
+        "div.clear:has(a[href=\"/topics/add\"])",
+        ".resource-info > ul > li:nth-child(4)",
+        ".resource-info > ul > li:nth-child(5)",
+        ".resource-info > ul > li:nth-child(8)",
+        ".user-sidebar > .box:last-child",
+        "#tabs-1 > p:nth-child(1)",
+        "#tabs-1 > p:nth-child(7)",
+        "#tabs-1 > p:nth-child(8)",
+        "#tabs-1 > p:nth-child(9)",
+        "#recent-commnet",
+        "div[id='1280_ad']",
+        "div[id='1280_adv']"
+      ]
+    ],
+    [
       "www.sogi.com.tw",
       [
         "#cookie-bar"
+      ]
+    ],
+    [
+      "pts.org.tw",
+      [
+        "body > .container",
+        ".embed-responsive:has(iframe)",
+        ".share-list",
+        ".break-news-container > .news-list > li > div > .tag-list",
+        ".container > div > aside",
+        "#backTop",
+        ".editor-recommend-area",
+        ".relative-news-list",
+        "body > .container:has(.fb-comments)",
+        "body > article > .container > .row > .col-lg-2",
+        "body > article > .container > .row > .col-lg-8 > :not(.post-article)",
+        "body > .article-main-info > .container > .row > .col-lg-8 > .tag-list",
+        ".article-info",
+        "nav[aria-label='breadcrumb']",
+        ".main-footer",
+        ".program-mask",
+        "#header",
+        "div[x-data='headerBar']",
+        ".v2-chrome",
+        ".raw-html-embed",
+        ".tag-list",
+        ".cookie-flex",
+        ".article-title + div:has(>div>span>time)",
+        "div[x-data=privacyAlert]",
+        ".site-banner"
+      ]
+    ],
+    [
+      "techbang.com",
+      [
+        ".nav-header-holder > :not(.site-logo)",
+        ".float-top",
+        "div[class^=ad]",
+        "div[id*=crazy_ad]",
+        "#sidebar",
+        ".headline",
+        ".article > :not(.content):not(.header):not(.article-wrapper)",
+        "#topShare",
+        "div:has(> .google-dfp):not(.main-content)",
+        ".newsletter2in1"
+      ]
+    ],
+    [
+      "vite.dev",
+      [
+        ".VPDocAside > :not(.VPDocAsideOutline)"
+      ]
+    ],
+    [
+      "hn.algolia.com",
+      [
+        ".PoweredBy"
       ]
     ]
   ],
@@ -1093,12 +1093,10 @@
     "wnacg.com##.nav:matches-media((pointer:coarse)):style(display:none !important)",
     "wnacg.com##.header .icon.head:matches-media((pointer:coarse)):style(display:none !important)",
     "wnacg.com##.subHeader .iconHome:matches-media((pointer:coarse)):style(display:none !important)",
-    "wnacg.com##.logo > a > img:matches-media((pointer:coarse)):style(display:none !important)",
     "wnacg.com##.Sub_H2:not(.classify) > a:matches-media((pointer:coarse)):style(display:none !important)",
     "wnacg.com##.Introduct_Sub .pic:matches-media((pointer:coarse)):style(display:none !important)",
     "wnacg.com##.Introduct .sub_r .txtItme:matches-media((pointer:coarse)):style(display:none !important)",
     "wnacg.com##body > .bottom:matches-media((pointer:coarse)):style(display:none !important)",
-    "wnacg.com##.imgBox:nth-of-type(6):matches-media((pointer:coarse)):style(display:none !important)",
     "wnacg.com##.imgBox:has(a[href='/albums-index-cate-19.html']):matches-media((pointer:coarse)):style(display:none !important)",
     "wnacg.com##.imgBox > div:has(> a):matches-media((pointer:coarse)):style(display:none !important)",
     "wnacg.com###classTit > li:nth-of-type(4):matches-media((pointer:coarse)):style(display:none !important)",
@@ -1115,6 +1113,10 @@
     "wnacg.com##div.dv-ch > div.dv-section-hd:matches-media((pointer:coarse)):style(display:none !important)",
     "wnacg.com##a#dv-ch-last:matches-media((pointer:coarse)):style(display:none !important)",
     "wnacg.com##span.ser-f:matches-media((pointer:coarse)):style(display:none !important)",
+    "wnacg.com##button.mo-theme-btn:matches-media((pointer:coarse)):style(display:none !important)",
+    "wnacg.com##nav.appbar:matches-media((pointer:coarse)):style(display:none !important)",
+    "wnacg.com##div.appbar-spacer:matches-media((pointer:coarse)):style(display:none !important)",
+    "wnacg.com##div.ranking-toolbar:matches-media((pointer:coarse)):style(display:none !important)",
     "wnacg.com###classify_container img[src=\"https://wnacg.com/loading.jpg\"]:matches-media((pointer:coarse)):style(height:238px !important)",
     "wnacg.com###classify_container img[src=\"https://wnacg.com/loading.jpg\"]:matches-media((pointer:coarse)):style(opacity:0 !important)",
     "wnacg.com###img_list:matches-media((pointer:coarse)):style(line-height:0 !important)",
@@ -1147,6 +1149,9 @@
     "wnacg.com##.block-pagination > .page > span > a:matches-media((pointer:coarse)):style(background-color:transparent !important)",
     "wnacg.com##.block-pagination > .page > span > a:matches-media((pointer:coarse)):style(border:none !important)",
     "wnacg.com##.block-pagination > .page > span > a:matches-media((pointer:coarse)):style(padding:0 !important)",
+    "wnacg.com##.block-pagination > .page > span > a:matches-media((pointer:coarse)):style(box-shadow:none !important)",
+    "wnacg.com##.block-pagination > .page > span > a:matches-media((pointer:coarse)):style(height:auto !important)",
+    "wnacg.com##.block-pagination > .page > span > a:matches-media((pointer:coarse)):style(display:block !important)",
     "wnacg.com##.block-pagination > .page > span:only-child:matches-media((pointer:coarse)):style(max-width:376px !important)",
     "wnacg.com##.block-pagination > .page > span:matches-media((pointer:coarse)):style(display:block !important)",
     "wnacg.com##.block-pagination > .page > span:matches-media((pointer:coarse)):style(flex-grow:1 !important)",
@@ -1215,10 +1220,12 @@
     "wnacg.com##.classBox:matches-media((pointer:coarse)):style(flex:1 !important)",
     "wnacg.com##.classBox:matches-media((pointer:coarse)):style(margin-top:0 !important)",
     "wnacg.com##.header:matches-media((pointer:coarse)):style(background-image:none !important)",
+    "wnacg.com##.header:matches-media((pointer:coarse)):style(margin-bottom:10px !important)",
     "wnacg.com##.header .serCh a:matches-media((pointer:coarse)):style(background-color:transparent !important)",
     "wnacg.com##.header .serCh a:matches-media((pointer:coarse)):style(border:none !important)",
     "wnacg.com##.header .serCh a:matches-media((pointer:coarse)):style(filter:invert(100%) !important)",
     "wnacg.com##.header .serCh:matches-media((pointer:coarse)):style(height:46px !important)",
+    "wnacg.com##.header .icon.serch:matches-media((pointer:coarse)):style(margin:23px 20px 0 0 !important)",
     "wnacg.com##.header:matches-media((pointer:coarse)):style(height:46px !important)",
     "wnacg.com##.header:matches-media((pointer:coarse)):style(padding-top:0 !important)",
     "wnacg.com##.icon:matches-media((pointer:coarse)):style(filter:invert(100%) !important)",
@@ -1244,6 +1251,8 @@
     "wnacg.com##.imgBox li .info:matches-media((pointer:coarse)):style(word-break:keep-all !important)",
     "wnacg.com##.imgBox:matches-media((pointer:coarse)):style(margin:0 !important)",
     "wnacg.com##.logo:matches-media((pointer:coarse)):style(width:auto !important)",
+    "wnacg.com##.logo:matches-media((pointer:coarse)):style(padding:8px !important)",
+    "wnacg.com##.logo > a > img:matches-media((pointer:coarse)):style(filter:grayscale(1) contrast(0))",
     "wnacg.com##.nav li a.cur:matches-media((pointer:coarse)):style(background-image:none !important)",
     "wnacg.com##.nav li a.cur:matches-media((pointer:coarse)):style(border:none !important)",
     "wnacg.com##.nav li a:matches-media((pointer:coarse)):style(background-color:transparent)",
@@ -1259,6 +1268,8 @@
     "wnacg.com##.pageLine:matches-media((pointer:coarse)):style(border:none !important)",
     "wnacg.com##.searInput:matches-media((pointer:coarse)):style(border:none !important)",
     "wnacg.com##.searInput:matches-media((pointer:coarse)):style(padding-left:1rem !important)",
+    "wnacg.com##.searInput:matches-media((pointer:coarse)):style(height:30px !important)",
+    "wnacg.com##.searInput:matches-media((pointer:coarse)):style(padding-bottom:10px !important)",
     "wnacg.com##.serChinputBox:matches-media((pointer:coarse)):style(margin-top:10px !important)",
     "wnacg.com##.subHeader .BarTit:matches-media((pointer:coarse)):style(flex:1 !important)",
     "wnacg.com##.subHeader .BarTit:matches-media((pointer:coarse)):style(font-size:1.25rem !important)",
